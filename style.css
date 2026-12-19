@@ -24,3 +24,23 @@
 .account-status .green-dot{margin-left:7px}
 .account-logout{width:100%;background:linear-gradient(110deg,#a33d65,#d34b70);box-shadow:0 8px 28px #be345b30}
 .account-message{text-align:center;color:#fca5a5;font-size:11px;min-height:18px;margin:9px 0 0}
+
+.google-login{width:100%;background:#fff;color:#202124;border:1px solid #dadce0;box-shadow:none;margin-top:12px}
+.google-login:hover{background:#f7f7f7}
+.google-g{font-family:Arial,sans-serif;font-size:20px;font-weight:800;color:#4285f4;background:white;border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
+.profile-label{display:block;color:#d9daf0;font-size:11px;margin:13px 0 5px}
+.profile-input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #ffffff20;background:#090d1c;color:#fff;font:12px Cairo,sans-serif;outline:none}
+.profile-input:focus{border-color:var(--accent,#8b5cf6)}
+.theme-options{display:flex;gap:12px;margin:10px 0 16px;flex-wrap:wrap}
+.theme-options button{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff80;cursor:pointer;background:var(--swatch);outline:2px solid transparent}
+.theme-options button.selected{outline-color:#fff;outline-offset:3px}
+.theme-options button[data-theme="#8b5cf6"]{--swatch:#8b5cf6}
+.theme-options button[data-theme="#0ea5e9"]{--swatch:#0ea5e9}
+.theme-options button[data-theme="#10b981"]{--swatch:#10b981}
+.theme-options button[data-theme="#f97316"]{--swatch:#f97316}
+.theme-options button[data-theme="#ec4899"]{--swatch:#ec4899}
+.account-save{width:100%;margin:4px 0 8px}
+:root{--accent:#8b5cf6}
+.btn-primary{background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 82%,#000),var(--accent));box-shadow:0 8px 28px color-mix(in srgb,var(--accent) 25%,transparent)}
+.gradient-text{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 35%,#fff),var(--accent),#48d7f2);-webkit-background-clip:text;background-clip:text}
+.brand-mark,.mini-logo,.feature-icon,.metrics strong{color:var(--accent)}
