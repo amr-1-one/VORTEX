@@ -8,3 +8,19 @@
 .auth-modal input:focus{border-color:#9b7bff;box-shadow:0 0 0 3px #8b5cf622}.auth-submit{width:100%;margin-top:21px}.auth-submit:disabled{opacity:.6;cursor:wait;transform:none}
 .auth-switch{text-align:center;color:#9da3bf;font-size:12px;margin:18px 0 0}.auth-switch button{background:none;border:0;color:#c4b5fd;font:700 12px Cairo;cursor:pointer}
 .auth-message{min-height:20px;text-align:center;font-size:11px;color:#fca5a5;margin:10px 0 0;line-height:1.8}.auth-message.success{color:#6ee7b7}
+
+/* Account panel */
+.account-overlay{position:fixed;inset:0;background:#050610c9;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px;z-index:55}
+.account-overlay.open{display:flex}
+.account-modal{width:min(100%,420px);position:relative;background:linear-gradient(145deg,#191d35,#0e1120);border:1px solid #a78bfa55;border-radius:22px;padding:32px;box-shadow:0 25px 90px #000b;text-align:right}
+.account-modal h2{text-align:center;font-size:24px;margin:15px 0 2px}
+.account-caption{text-align:center;color:#9da3bf;font-size:12px;margin:0 0 24px}
+.account-info{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #ffffff18;background:#090d1c;border-radius:13px;min-width:0}
+.account-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:#8b5cf626;color:#c4b5fd;display:grid;place-items:center;font-size:23px}
+.account-info small,.account-info strong{display:block}
+.account-info small{color:#9298b3;font-size:10px;margin-bottom:4px}
+.account-info strong{color:#f7f7ff;font-size:12px;overflow-wrap:anywhere;direction:ltr;text-align:right}
+.account-status{color:#6ee7b7;font-size:11px;margin:16px 2px}
+.account-status .green-dot{margin-left:7px}
+.account-logout{width:100%;background:linear-gradient(110deg,#a33d65,#d34b70);box-shadow:0 8px 28px #be345b30}
+.account-message{text-align:center;color:#fca5a5;font-size:11px;min-height:18px;margin:9px 0 0}
