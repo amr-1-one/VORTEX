@@ -10,6 +10,10 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_oVSUuHUgkVfRlj9d4f7dPw_uSolzGqJ";
 const EMAIL_REDIRECT_URL="https://amr-1-one.github.io/VORTEX/";
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const overlay=document.getElementById("authOverlay"),authForm=document.getElementById("authForm");
+const accountOverlay=document.getElementById("accountOverlay");
+const accountEmail=document.getElementById("accountEmail");
+const accountMessage=document.getElementById("accountMessage");
+const logoutBtn=document.getElementById("logoutBtn");
 const authTitle=document.getElementById("authTitle"),authSubtitle=document.getElementById("authSubtitle");
 const authSubmit=document.getElementById("authSubmit"),authSwitch=document.getElementById("authSwitch");
 const authSwitchText=document.getElementById("authSwitchText"),authMessage=document.getElementById("authMessage");
@@ -18,7 +22,12 @@ function setAuthMessage(message,success=false){authMessage.textContent=message;a
 function setAuthMode(mode){authMode=mode;const login=mode==="login";authTitle.textContent=login?"أهلاً بعودتك":"أنشئ حسابك";authSubtitle.textContent=login?"سجّل الدخول لإدارة نشاطك التجاري.":"ابدأ حسابك على VORTEX في خطوات بسيطة.";authSubmit.textContent=login?"تسجيل الدخول":"إنشاء حساب";authSwitchText.firstChild.textContent=login?"ليس لديك حساب؟ ":"لديك حساب بالفعل؟ ";authSwitch.textContent=login?"إنشاء حساب":"تسجيل الدخول";document.getElementById("authPassword").autocomplete=login?"current-password":"new-password";setAuthMessage("");}
 function openAuth(mode){setAuthMode(mode);overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.getElementById("authEmail").focus();}
 function closeAuth(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");}
-loginBtn?.addEventListener("click",()=>supabaseClient?openAuth("login"):showToast("تعذر تحميل خدمة تسجيل الدخول. حدّث الصفحة وحاول مجدداً."));
+function openAccount(user){if(!accountOverlay)return;accountEmail.textContent=user?.email||"—";accountMessage.textContent="";accountOverlay.classList.add("open");accountOverlay.setAttribute("aria-hidden","false");}
+function closeAccount(){accountOverlay?.classList.remove("open");accountOverlay?.setAttribute("aria-hidden","true");}
+loginBtn?.addEventListener("click",async()=>{if(!supabaseClient)return showToast("تعذر تحميل خدمة تسجيل الدخول. حدّث الصفحة وحاول مجدداً.");const {data}=await supabaseClient.auth.getSession();if(data.session)openAccount(data.session.user);else openAuth("login");});
+document.getElementById("accountClose")?.addEventListener("click",closeAccount);
+accountOverlay?.addEventListener("click",event=>{if(event.target===accountOverlay)closeAccount();});
+logoutBtn?.addEventListener("click",async()=>{if(!supabaseClient)return;logoutBtn.disabled=true;logoutBtn.textContent="جارٍ تسجيل الخروج...";const {error}=await supabaseClient.auth.signOut();if(error){accountMessage.textContent=error.message;logoutBtn.disabled=false;logoutBtn.textContent="تسجيل الخروج";return;}closeAccount();closeAuth();showToast("تم تسجيل الخروج بنجاح.");logoutBtn.disabled=false;logoutBtn.textContent="تسجيل الخروج";});
 document.querySelector('a[href="#start"].btn-primary')?.addEventListener("click",event=>{event.preventDefault();supabaseClient?openAuth("signup"):showToast("تعذر تحميل خدمة تسجيل الدخول. حدّث الصفحة وحاول مجدداً.");});
 document.getElementById("authClose")?.addEventListener("click",closeAuth);
 overlay?.addEventListener("click",event=>{if(event.target===overlay)closeAuth();});
@@ -34,23 +43,10 @@ authForm?.addEventListener("submit",async event=>{
    :await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:EMAIL_REDIRECT_URL}});
   if(result.error)throw result.error;
   if(authMode==="signup"&&!result.data.session){
-   setAuthMessage("تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده، أو أعد إرسال رسالة التأكيد من هنا.",true);
-   const resendButton=document.createElement("button");
-   resendButton.type="button";
-   resendButton.textContent="إعادة إرسال رسالة التأكيد";
-   resendButton.className="auth-resend-button";
-   resendButton.addEventListener("click",async()=>{
-    resendButton.disabled=true;
-    resendButton.textContent="جارٍ الإرسال...";
-    const {error}=await supabaseClient.auth.resend({type:"signup",email,options:{emailRedirectTo:EMAIL_REDIRECT_URL}});
-    if(error){resendButton.disabled=false;resendButton.textContent="إعادة إرسال رسالة التأكيد";setAuthMessage(error.message);}
-    else{resendButton.textContent="تم إرسال رسالة جديدة";showToast("تم إرسال رسالة تأكيد جديدة.");}
-   });
-   authMessage.appendChild(document.createTextNode(" "));
-   authMessage.appendChild(resendButton);
+   setAuthMessage("الحساب اتعمل، لكن تأكيد البريد ما زال مفعّلًا في Supabase. أوقف Confirm email ثم جرّب بحساب جديد.");
   }
   else{setAuthMessage(authMode==="login"?"تم تسجيل الدخول بنجاح.":"تم إنشاء حسابك بنجاح.",true);showToast(authMode==="login"?"أهلاً بعودتك إلى VORTEX.":"تم إنشاء حسابك على VORTEX.");window.setTimeout(closeAuth,900);}
  }catch(error){setAuthMessage(error?.message||"حدث خطأ غير متوقع. حاول مرة أخرى.");}
  finally{authSubmit.disabled=false;authSubmit.textContent=authMode==="login"?"تسجيل الدخول":"إنشاء حساب";}
 });
-if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{if(data.session&&loginBtn)loginBtn.textContent="حسابي";});supabaseClient.auth.onAuthStateChange((_event,session)=>{if(loginBtn)loginBtn.textContent=session?"حسابي":"تسجيل الدخول";});}
+if(supabaseClient){supabaseClient.auth.getSession().then(({data})=>{if(loginBtn)loginBtn.textContent=data.session?"حسابي":"تسجيل الدخول";});supabaseClient.auth.onAuthStateChange((_event,session)=>{if(loginBtn)loginBtn.textContent=session?"حسابي":"تسجيل الدخول";if(!session)closeAccount();});}
