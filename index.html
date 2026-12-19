@@ -89,14 +89,8 @@
       <div class="auth-brand">✦ VORTEX</div>
       <h2 id="authTitle">أهلاً بعودتك</h2>
       <p class="auth-subtitle" id="authSubtitle">سجّل الدخول لإدارة نشاطك التجاري.</p>
-      <form id="authForm">
-        <label for="authEmail">البريد الإلكتروني</label>
-        <input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com" required />
-        <label for="authPassword">كلمة المرور</label>
-        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل" required />
-        <button class="btn btn-primary auth-submit" id="authSubmit" type="submit">تسجيل الدخول</button>
-      </form>
-      <p class="auth-switch" id="authSwitchText">ليس لديك حساب؟ <button type="button" id="authSwitch">إنشاء حساب</button></p>
+      <button class="btn btn-primary google-login" id="googleLogin" type="button"><span class="google-g">G</span> المتابعة باستخدام Google</button>
+      <p class="auth-switch">تسجيل آمن باستخدام حساب Google الخاص بك.</p>
       <p class="auth-message" id="authMessage" role="status"></p>
     </section>
   </div>
@@ -110,6 +104,19 @@
         <span class="account-avatar">✦</span>
         <div><small>البريد الإلكتروني</small><strong id="accountEmail">—</strong></div>
       </div>
+      <label class="profile-label" for="profileName">اسم المستخدم</label>
+      <input class="profile-input" id="profileName" maxlength="40" placeholder="اكتب اسمك" />
+      <label class="profile-label" for="businessName">اسم النشاط التجاري</label>
+      <input class="profile-input" id="businessName" maxlength="60" placeholder="اسم متجرك أو نشاطك" />
+      <label class="profile-label">لون الواجهة</label>
+      <div class="theme-options" id="themeOptions">
+        <button type="button" data-theme="#8b5cf6" aria-label="بنفسجي"></button>
+        <button type="button" data-theme="#0ea5e9" aria-label="أزرق"></button>
+        <button type="button" data-theme="#10b981" aria-label="أخضر"></button>
+        <button type="button" data-theme="#f97316" aria-label="برتقالي"></button>
+        <button type="button" data-theme="#ec4899" aria-label="وردي"></button>
+      </div>
+      <button class="btn btn-primary account-save" id="saveProfileBtn" type="button">حفظ التعديلات</button>
       <div class="account-status"><span class="green-dot"></span> حسابك متصل</div>
       <button class="btn btn-primary account-logout" id="logoutBtn" type="button">تسجيل الخروج</button>
       <p class="account-message" id="accountMessage" role="status"></p>
