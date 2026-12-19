@@ -7,6 +7,7 @@ nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>nav.c
 function showToast(message){if(!toast)return;toast.textContent=message;toast.classList.add("show");window.setTimeout(()=>toast.classList.remove("show"),2600);}
 const SUPABASE_URL="https://avzefngjuomgljwwolgz.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_oVSUuHUgkVfRlj9d4f7dPw_uSolzGqJ";
+const EMAIL_REDIRECT_URL="https://amr-1-one.github.io/VORTEX/";
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const overlay=document.getElementById("authOverlay"),authForm=document.getElementById("authForm");
 const authTitle=document.getElementById("authTitle"),authSubtitle=document.getElementById("authSubtitle");
@@ -28,9 +29,26 @@ authForm?.addEventListener("submit",async event=>{
  const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;
  authSubmit.disabled=true;authSubmit.textContent="جارٍ التنفيذ...";setAuthMessage("");
  try{
-  const result=authMode==="login"?await supabaseClient.auth.signInWithPassword({email,password}):await supabaseClient.auth.signUp({email,password});
+  const result=authMode==="login"
+   ?await supabaseClient.auth.signInWithPassword({email,password})
+   :await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:EMAIL_REDIRECT_URL}});
   if(result.error)throw result.error;
-  if(authMode==="signup"&&!result.data.session)setAuthMessage("تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده ثم سجّل الدخول.",true);
+  if(authMode==="signup"&&!result.data.session){
+   setAuthMessage("تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيده، أو أعد إرسال رسالة التأكيد من هنا.",true);
+   const resendButton=document.createElement("button");
+   resendButton.type="button";
+   resendButton.textContent="إعادة إرسال رسالة التأكيد";
+   resendButton.className="auth-resend-button";
+   resendButton.addEventListener("click",async()=>{
+    resendButton.disabled=true;
+    resendButton.textContent="جارٍ الإرسال...";
+    const {error}=await supabaseClient.auth.resend({type:"signup",email,options:{emailRedirectTo:EMAIL_REDIRECT_URL}});
+    if(error){resendButton.disabled=false;resendButton.textContent="إعادة إرسال رسالة التأكيد";setAuthMessage(error.message);}
+    else{resendButton.textContent="تم إرسال رسالة جديدة";showToast("تم إرسال رسالة تأكيد جديدة.");}
+   });
+   authMessage.appendChild(document.createTextNode(" "));
+   authMessage.appendChild(resendButton);
+  }
   else{setAuthMessage(authMode==="login"?"تم تسجيل الدخول بنجاح.":"تم إنشاء حسابك بنجاح.",true);showToast(authMode==="login"?"أهلاً بعودتك إلى VORTEX.":"تم إنشاء حسابك على VORTEX.");window.setTimeout(closeAuth,900);}
  }catch(error){setAuthMessage(error?.message||"حدث خطأ غير متوقع. حاول مرة أخرى.");}
  finally{authSubmit.disabled=false;authSubmit.textContent=authMode==="login"?"تسجيل الدخول":"إنشاء حساب";}
